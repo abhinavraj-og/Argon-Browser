@@ -1,0 +1,14 @@
+# Build artifacts
+*.apk
+*.ap_
+*.aab
+*.idsig
+build/
+decoded/
+decoded_v11/
+*.jks
+*.keystore
+
+# Local tooling
+*.log
+*.tmp
