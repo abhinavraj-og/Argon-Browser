@@ -6,7 +6,103 @@
 <title>Argon Browser — Private Chromium for Android</title>
 <meta name="description" content="Argon Browser is a privacy-focused Chromium fork for Android with a full extension engine, dark theme, and no built-in telemetry. Download the signed APK.">
 <meta name="theme-color" content="#0b0d12">
+<link rel="canonical" href="https://abhinavraj-og.github.io/Argon-Browser/">
 <link rel="icon" href="assets/icon_512.png">
+<link rel="apple-touch-icon" href="assets/icon_512.png">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Argon Browser">
+<meta property="og:title" content="Argon Browser — Private Chromium for Android">
+<meta property="og:description" content="A privacy-focused Chromium fork for Android with Chrome Web Store extensions, a full dark theme, and no telemetry. Download the signed APK for free.">
+<meta property="og:url" content="https://abhinavraj-og.github.io/Argon-Browser/">
+<meta property="og:image" content="https://abhinavraj-og.github.io/Argon-Browser/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Argon Browser — private Chromium for Android">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Argon Browser — Private Chromium for Android">
+<meta name="twitter:description" content="A privacy-focused Chromium fork for Android with Chrome Web Store extensions, a full dark theme, and no telemetry. Download the signed APK for free.">
+<meta name="twitter:image" content="https://abhinavraj-og.github.io/Argon-Browser/assets/og.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Argon Browser",
+  "applicationCategory": "BrowserApplication",
+  "operatingSystem": "Android 10+",
+  "softwareVersion": "19.3.8",
+  "description": "Argon Browser is a privacy-focused Chromium fork for Android with Chrome Web Store extension support, a complete dark theme, and no telemetry.",
+  "url": "https://abhinavraj-og.github.io/Argon-Browser/",
+  "downloadUrl": "https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk",
+  "fileSize": "327695874",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Abhinav Raj Singh"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Argon Browser free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Argon is a free, open-source Chromium fork. There are no ads, no paid tiers, and no built-in telemetry."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Argon support Chrome extensions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The full Chrome Web Store extension engine is enabled. Open chrome://extensions to install and manage extensions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Argon Browser on the Google Play Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Argon is distributed as a signed APK from its official GitHub release and this page. Sideloading is required, and installs from the official release update in place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices and Android versions are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Argon requires Android 10 (API 29) or newer on arm64-v8a devices. The current APK targets Android 16 (API 36)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Argon different from Cromite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Argon is built on Cromite's Chromium 153 engine and adds its own dark theme, Argon branding, a full extension engine, a cleaner welcome and new-tab experience, and no bundled adblocker."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I update Argon Browser?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the newest APK and install it over your current version. Builds share the same signing key, so your data and settings are kept."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root {
     --bg: #0b0d12;
@@ -71,6 +167,12 @@
   .table th { color: var(--muted); font-weight: 600; width: 34%; }
   .table td { color: var(--text); overflow-wrap: anywhere; }
   .note { border-left: 3px solid var(--accent); padding: 12px 16px; background: #141126; border-radius: 0 10px 10px 0; color: var(--muted); font-size: 14px; }
+  details.faq { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin: 10px 0; }
+  details.faq summary { cursor: pointer; font-weight: 600; color: var(--text); list-style: none; }
+  details.faq summary::-webkit-details-marker { display: none; }
+  details.faq summary::before { content: "+"; color: var(--accent); margin-right: 10px; font-weight: 700; }
+  details.faq[open] summary::before { content: "−"; }
+  details.faq p { color: var(--muted); margin: 10px 0 0; font-size: 14.5px; }
   footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; }
   .ok { color: var(--ok); }
@@ -88,6 +190,7 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#details">Details</a>
+      <a href="#faq">FAQ</a>
       <a href="privacy.html">Privacy</a>
       <a href="https://github.com/abhinavraj-og/Argon-Browser/releases">Releases</a>
     </nav>
@@ -150,6 +253,34 @@
     </div>
   </section>
 
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <details class="faq">
+      <summary>Is Argon Browser free?</summary>
+      <p>Yes. Argon is a free, open-source Chromium fork. There are no ads, no paid tiers, and no built-in telemetry.</p>
+    </details>
+    <details class="faq">
+      <summary>Does Argon support Chrome extensions?</summary>
+      <p>Yes. The full Chrome Web Store extension engine is enabled. Open <code>chrome://extensions</code> to install and manage extensions.</p>
+    </details>
+    <details class="faq">
+      <summary>Is Argon Browser on the Google Play Store?</summary>
+      <p>No. Argon is distributed as a signed APK from its official GitHub release and this page. Sideloading is required, and installs from the official release update in place.</p>
+    </details>
+    <details class="faq">
+      <summary>Which devices and Android versions are supported?</summary>
+      <p>Argon requires Android 10 (API 29) or newer on arm64-v8a devices. The current APK targets Android 16 (API 36).</p>
+    </details>
+    <details class="faq">
+      <summary>How is Argon different from Cromite?</summary>
+      <p>Argon is built on Cromite's Chromium 153 engine and adds its own dark theme, Argon branding, a full extension engine, a cleaner welcome and new-tab experience, and no bundled adblocker.</p>
+    </details>
+    <details class="faq">
+      <summary>How do I update Argon Browser?</summary>
+      <p>Download the newest APK and install it over your current version. Builds share the same signing key, so your data and settings are kept.</p>
+    </details>
+  </section>
+
   <section>
     <h2>Verify your download</h2>
     <div class="panel">
@@ -163,7 +294,7 @@
 <footer>
   <div class="wrap">
     <span>© 2026 Abhinav Raj Singh. Argon is a fork of Cromite and Chromium; not affiliated with Google.</span>
-    <span><a href="privacy.html">Privacy</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser">GitHub</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser/blob/master/CHANGELOG.md">Changelog</a></span>
+    <span><a href="privacy.html">Privacy</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser">GitHub</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser/stargazers">Star the repo</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser/blob/master/CHANGELOG.md">Changelog</a></span>
   </div>
 </footer>
 </body>

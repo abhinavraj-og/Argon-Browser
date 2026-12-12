@@ -1,6 +1,31 @@
-# Argon Browser
+<p align="center">
+  <img src="docs/assets/icon_512.png" width="104" alt="Argon Browser icon">
+</p>
 
-Argon is a privacy-focused, fully-featured **Chromium fork for Android**, built on top of Cromite's Chromium 153 engine. It keeps the full desktop-class Chromium browser engine (not Android System WebView), adds first-party Chrome Web Store extension support, and ships with a complete dark theme and Argon branding throughout.
+<h1 align="center">Argon Browser</h1>
+
+<p align="center">
+  <b>A privacy-focused, fully-featured Chromium fork for Android.</b><br>
+  Chrome Web Store extensions · complete dark theme · no built-in adblocker or telemetry
+</p>
+
+<p align="center">
+  <a href="https://github.com/abhinavraj-og/Argon-Browser/releases/latest"><img src="https://img.shields.io/github/v/release/abhinavraj-og/Argon-Browser?label=latest&color=7c5cff" alt="Latest release"></a>
+  <a href="https://github.com/abhinavraj-og/Argon-Browser/releases"><img src="https://img.shields.io/github/downloads/abhinavraj-og/Argon-Browser/total?color=7c5cff" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-3ddc84?logo=android&logoColor=white" alt="Android 10+">
+  <a href="https://github.com/abhinavraj-og/Argon-Browser/stargazers"><img src="https://img.shields.io/github/stars/abhinavraj-og/Argon-Browser?style=social" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://abhinavraj-og.github.io/Argon-Browser/"><b>Website</b></a> ·
+  <a href="https://github.com/abhinavraj-og/Argon-Browser/releases/latest"><b>Download APK</b></a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="https://github.com/abhinavraj-og/Argon-Browser/issues">Issues</a>
+</p>
+
+---
+
+Argon Browser is a privacy-focused, fully-featured **Chromium fork for Android**, built on top of Cromite's Chromium 153 engine. It keeps the full desktop-class Chromium browser engine (not Android System WebView), adds first-party Chrome Web Store extension support, and ships with a complete dark theme and Argon branding throughout.
 
 > **Made by Abhinav Raj Singh**
 
@@ -25,11 +50,12 @@ Argon takes the full Cromite/Chromium stack and reshapes it into a clean, dark, 
 
 ## Downloads
 
-Prebuilt, signed APKs are available in the [Releases](../../releases) section.
+Prebuilt, signed APKs are available from the official [download page](https://abhinavraj-og.github.io/Argon-Browser/) and the [Releases](../../releases) section.
 
 - **Latest:** `v19.3.8` — `Argon-v19.3.8.apk`
 - Package: `com.argon.browser`
 - Minimum Android: Android 10+ (API 29)
+- Architecture: arm64-v8a
 
 ### Install
 
@@ -50,6 +76,10 @@ apktool b -p framework decoded -o Argon-unsigned.apk
 zipalign -p -f 4 Argon-unsigned.apk Argon-aligned.apk
 apksigner sign --ks <keystore> ... --out Argon.apk Argon-aligned.apk
 ```
+
+## Support the project
+
+If Argon Browser is useful to you, a ⭐ on GitHub helps other people find it.
 
 ## Credits & licensing
 
