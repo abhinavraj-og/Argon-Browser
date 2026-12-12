@@ -1,0 +1,68 @@
+name: APKMirror upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Public APK URL
+        required: true
+        default: https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Download APK
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 -o Argon.apk "${{ inputs.apk_url }}"
+          ls -l Argon.apk
+          sha256sum Argon.apk
+
+      - name: Submit to APKMirror
+        run: |
+          set -euo pipefail
+          curl --http1.1 -sS --max-time 1800 \
+            -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/153.0.0.0 Safari/537.36' \
+            -H 'X-Requested-With: XMLHttpRequest' \
+            -H 'Referer: https://www.apkmirror.com/apk-upload/' \
+            -F 'fullname=Abhinav Raj Singh' \
+            -F 'email=argontest1797091883@euploading.com' \
+            -F 'changes=Argon Browser 19.3.8: minimal welcome screen, new-tab cards off by default, About page shows Argon 19.3.8, startup and wallpaper fixes.' \
+            -F 'file=@Argon.apk;type=application/vnd.android.package-archive;filename=Argon-v19.3.8.apk' \
+            -D upload_headers.txt \
+            -o upload.json \
+            'https://www.apkmirror.com/wp-json/apkm/v1/upload/'
+          echo '--- headers ---'
+          cat upload_headers.txt
+          echo '--- body ---'
+          cat upload.json
+          echo
+          python3 - <<'PY'
+          import json, os, urllib.parse, subprocess, sys
+          body = open('upload.json', 'rb').read().decode('utf-8', 'replace').strip()
+          try:
+              data = json.loads(body)
+          except Exception:
+              print('non-JSON response; stopping')
+              sys.exit(0)
+          if not (data.get('success') and isinstance(data.get('data'), dict) and data['data'].get('use_eventsource')):
+              print('synchronous response; see headers/body above')
+              sys.exit(0)
+          url = data['data']['eventsource_url']
+          q = {
+              'fullname': 'Abhinav Raj Singh',
+              'email': 'argontest1797091883@euploading.com',
+              'changes': 'Argon Browser 19.3.8: minimal welcome screen, new-tab cards off by default, About page shows Argon 19.3.8, startup and wallpaper fixes.',
+          }
+          sep = '&' if '?' in url else '?'
+          url = url + sep + urllib.parse.urlencode(q)
+          print('eventsource:', url)
+          with open('events.txt', 'wb') as f:
+              subprocess.run(['curl', '-sS', '-N', '--max-time', '1800', url], stdout=f, check=False)
+          print(open('events.txt', 'r', errors='replace').read()[-4000:])
+          PY
