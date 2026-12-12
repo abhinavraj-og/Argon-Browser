@@ -65,6 +65,30 @@ Prebuilt, signed APKs are available from the official [download page](https://ab
 
 If you have an older Argon/Cromite build with the same package name, uninstall it first.
 
+### Obtainium
+
+[Obtainium](https://github.com/ImranR98/Obtainium) can install new Argon builds straight from the official GitHub releases:
+
+```
+obtainium://add/https://github.com/abhinavraj-og/Argon-Browser
+```
+
+### F-Droid repository
+
+A signed, self-hosted F-Droid repository is available. Add this URL under **F-Droid → Settings → Repositories → Add repository**:
+
+```
+https://github.com/abhinavraj-og/Argon-Browser/releases/download/fdroid
+```
+
+Repository signing certificate SHA-256:
+
+```
+64:07:3E:71:FC:74:79:31:4A:8F:98:AD:99:91:EC:E7:CF:A6:D8:08:9D:DC:6A:16:A8:C3:FA:CF:5E:F8:3C:C2
+```
+
+This is an independent repository hosted on GitHub Releases, not an official F-Droid.org build. The official F-Droid catalogue requires a reproducible source build; Argon is currently distributed as a signed, repackaged Chromium build.
+
 ## Source & build
 
 Argon is distributed as a patched and rebranded Chromium APK. The build pipeline is based on decompiling the upstream Cromite release APK, applying branding/theme/feature patches, and repackaging with `apktool`, `zipalign`, and `apksigner`.
