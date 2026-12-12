@@ -15,8 +15,8 @@ Argon takes the full Cromite/Chromium stack and reshapes it into a clean, dark, 
 - **Complete dark theme** — dark UI enabled by default across browser chrome, menus, settings, and dialogs.
 - **Dot-matrix "Ar" identity** — custom dot-matrix Argon logo, launcher icon, first-run welcome icon, and product artwork.
 - **Custom home-screen wallpaper** — ships with a bundled default NTP wallpaper (night sky) with automatic first-run seeding.
-- **Clean new-tab page** — "My shortcuts" / most-visited tiles are **off by default**.
-- **Minimal welcome screen** — the first-run page shows only the Argon logo and **"Welcome to Argon"**; the privacy paragraph, links, and update checkbox are removed.
+- **Clean new-tab page** — "My shortcuts" / most-visited tiles and new-tab page cards are **off by default**.
+- **Minimal welcome screen** — the first-run page shows only the Argon logo, **"Welcome to Argon"**, and a **"Made by Abhinav Raj Singh"** credit; the privacy paragraph, links, and update checkbox are removed.
 - **Search-engine-aware search bar** — the NTP search box shows the icon of the search engine you chose during setup (Google, Yahoo, Brave, etc.) instead of a generic magnifying glass.
 - **No built-in adblocker** — Cromite's bundled adblocking engine and entries are removed; `--disable-features=AdblockPlus` is applied at startup.
 - **Argon branding everywhere** — every visible "Cromite" string is replaced with "Argon", including all `assets/locales/*.pak` translated string packs. About page credits `Made by Abhinav Raj Singh`.
@@ -27,13 +27,13 @@ Argon takes the full Cromite/Chromium stack and reshapes it into a clean, dark, 
 
 Prebuilt, signed APKs are available in the [Releases](../../releases) section.
 
-- **Latest:** `v4.6.0` — `Argon-v4.6.0.apk`
+- **Latest:** `v19.3.8` — `Argon-v19.3.8.apk`
 - Package: `com.argon.browser`
-- Minimum Android: from the Chromium 153 base (Android 8+ / API 26+ class devices)
+- Minimum Android: Android 10+ (API 29)
 
 ### Install
 
-1. Download `Argon-v4.6.0.apk` from Releases.
+1. Download `Argon-v19.3.8.apk` from Releases.
 2. Enable **Install unknown apps** for your file manager.
 3. Tap the APK and press **Install**.
 

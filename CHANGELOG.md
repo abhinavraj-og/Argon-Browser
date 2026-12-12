@@ -1,5 +1,12 @@
 # Changelog
 
+## v19.3.8
+
+- **Welcome screen:** the privacy paragraph, links, and auto-update checkbox are gone. The page now shows the Argon logo, "Welcome to Argon", and a gold serif "Made by Abhinav Raj Singh" credit.
+- **New-tab page cards:** disabled by default on first launch while still respecting later changes in Settings.
+- **About page:** the application version now displays **Argon 19.3.8**.
+- Version bumped to **19.3.8** (`com.argon.browser`, versionCode 801003704).
+
 ## v4.6.0
 
 - **Startup stability:** rebuilt from the verified working v1.1 base and removed the first-run layout mutation that could break the welcome screen.
