@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argon Browser — Private Chromium for Android</title>
+<meta name="description" content="Argon Browser is a privacy-focused Chromium fork for Android with a full extension engine, dark theme, and no built-in telemetry. Download the signed APK.">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="assets/icon_512.png">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151d;
+    --panel-2: #171b25;
+    --text: #eef0f6;
+    --muted: #9aa3b5;
+    --accent: #a78bfa;
+    --accent-2: #7c5cff;
+    --gold: #e8c37a;
+    --line: #242938;
+    --ok: #6ee7b7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: radial-gradient(1200px 700px at 50% -10%, #1b1430 0%, var(--bg) 55%) no-repeat, var(--bg);
+    color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; letter-spacing: .2px; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  nav { display: flex; gap: 18px; font-size: 14px; }
+  nav a { color: var(--muted); }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 54px 0 34px; text-align: center; }
+  .hero img.logo { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 18px 60px rgba(124, 92, 255, .35); }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.08; margin: 22px 0 12px; letter-spacing: -1px; }
+  .tagline { color: var(--muted); font-size: clamp(16px, 2.4vw, 20px); max-width: 700px; margin: 0 auto; }
+  .credit { color: var(--gold); font-family: Georgia, "Times New Roman", serif; font-style: italic; margin-top: 14px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 28px 0 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 14px 22px; border-radius: 12px; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-2), #9b7bff);
+    color: #fff; box-shadow: 0 10px 30px rgba(124, 92, 255, .35);
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  .btn.alt { background: var(--panel-2); color: var(--text); box-shadow: none; border-color: var(--line); }
+  .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
+  .meta code { color: var(--text); background: var(--panel); padding: 2px 6px; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 34px 0; }
+  .card { background: linear-gradient(180deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 17px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  section { padding: 26px 0; }
+  h2 { font-size: 28px; margin: 0 0 14px; letter-spacing: -.4px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 8px 0; color: var(--muted); }
+  li strong { color: var(--text); }
+  .table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .table th, .table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .table th { color: var(--muted); font-weight: 600; width: 34%; }
+  .table td { color: var(--text); overflow-wrap: anywhere; }
+  .note { border-left: 3px solid var(--accent); padding: 12px 16px; background: #141126; border-radius: 0 10px 10px 0; color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 26px 0 40px; color: var(--muted); font-size: 13px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: space-between; }
+  .ok { color: var(--ok); }
+  @media (max-width: 640px) {
+    nav { display: none; }
+    .hero { padding-top: 34px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon_512.png" alt=""> Argon Browser</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#details">Details</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/abhinavraj-og/Argon-Browser/releases">Releases</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <img class="logo" src="assets/icon_512.png" alt="Argon Browser icon">
+    <h1>Argon Browser</h1>
+    <p class="tagline">A privacy-focused, fully-featured Chromium fork for Android. Full extension support, a complete dark theme, and no built-in adblocker or telemetry.</p>
+    <p class="credit">Made by Abhinav Raj Singh</p>
+    <div class="cta-row">
+      <a class="btn" href="https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk">Download v19.3.8 APK</a>
+      <a class="btn alt" href="https://github.com/abhinavraj-og/Argon-Browser/releases/tag/v19.3.8">Release notes</a>
+    </div>
+    <p class="meta">Android 10+ &middot; arm64-v8a &middot; 312 MB &middot; <code>com.argon.browser</code></p>
+    <p class="meta">SHA-256: <code>ac6ddab4dcdb1744c6e0c3d019d15fe25781b0c67365d8abc0348bb84ab1430c</code></p>
+  </section>
+
+  <section id="features">
+    <h2>What makes Argon different</h2>
+    <div class="grid">
+      <div class="card"><h3>Full Chromium engine</h3><p>Chromium 153 via Cromite, not an Android System WebView wrapper. Desktop-class rendering and standards support.</p></div>
+      <div class="card"><h3>Chrome Web Store extensions</h3><p>The full extension engine is enabled. Install and manage extensions from <code>chrome://extensions</code>.</p></div>
+      <div class="card"><h3>Dark by default</h3><p>A complete dark theme across browser chrome, menus, settings, dialogs, and the welcome screen.</p></div>
+      <div class="card"><h3>Argon identity</h3><p>Dot-matrix “Ar” launcher icon, product artwork, and Argon branding throughout the UI and all locale packs.</p></div>
+      <div class="card"><h3>Clean new-tab page</h3><p>New-tab cards are off by default. A bundled night-sky wallpaper is seeded on first launch.</p></div>
+      <div class="card"><h3>No built-in adblocker</h3><p>Cromite’s bundled adblock engine is removed. Argon ships the browser, not a content-blocking layer.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <div class="panel">
+      <ol>
+        <li><strong>Download</strong> <code>Argon-v19.3.8.apk</code> using the button above.</li>
+        <li><strong>Allow installs</strong> from your browser or file manager when Android asks.</li>
+        <li><strong>Tap the APK</strong> and press <strong>Install</strong>. The signed build updates older Argon versions in place.</li>
+        <li><strong>Open Argon</strong> and complete the short welcome screen.</li>
+      </ol>
+      <p class="note">This APK is signed with the Argon release key. Only install builds from this page or the official GitHub release so future updates keep working. If you previously installed a differently signed Argon/Cromite build, uninstall it first.</p>
+    </div>
+  </section>
+
+  <section id="details">
+    <h2>Release details</h2>
+    <div class="panel">
+      <table class="table">
+        <tr><th>Version</th><td>19.3.8 (versionCode 801003704)</td></tr>
+        <tr><th>Package</th><td>com.argon.browser</td></tr>
+        <tr><th>Minimum Android</th><td>Android 10 (API 29)</td></tr>
+        <tr><th>Target Android</th><td>Android 16 (API 36)</td></tr>
+        <tr><th>Architecture</th><td>arm64-v8a</td></tr>
+        <tr><th>File size</th><td>327,695,874 bytes</td></tr>
+        <tr><th>SHA-256</th><td>ac6ddab4dcdb1744c6e0c3d019d15fe25781b0c67365d8abc0348bb84ab1430c</td></tr>
+        <tr><th>Signing</th><td class="ok">Verified — same key as previous Argon releases</td></tr>
+      </table>
+      <p class="meta">What’s new: minimal welcome screen, new-tab cards off by default, About page shows Argon 19.3.8, plus the startup-crash fix, wallpaper seeding, search-engine icon, and local crash diagnostics.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Verify your download</h2>
+    <div class="panel">
+      <p>On a computer with OpenSSL, run:</p>
+      <p><code>openssl dgst -sha256 Argon-v19.3.8.apk</code></p>
+      <p class="meta">The output must match the SHA-256 above. On Android, a file manager with checksum support can do the same.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Abhinav Raj Singh. Argon is a fork of Cromite and Chromium; not affiliated with Google.</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser">GitHub</a> · <a href="https://github.com/abhinavraj-og/Argon-Browser/blob/master/CHANGELOG.md">Changelog</a></span>
+  </div>
+</footer>
+</body>
+</html>
