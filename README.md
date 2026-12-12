@@ -27,13 +27,13 @@ Argon takes the full Cromite/Chromium stack and reshapes it into a clean, dark, 
 
 Prebuilt, signed APKs are available in the [Releases](../../releases) section.
 
-- **Latest:** `v4.5.9` — `Argon-v4.5.9.apk`
+- **Latest:** `v4.6.0` — `Argon-v4.6.0.apk`
 - Package: `com.argon.browser`
 - Minimum Android: from the Chromium 153 base (Android 8+ / API 26+ class devices)
 
 ### Install
 
-1. Download `Argon-v4.5.9.apk` from Releases.
+1. Download `Argon-v4.6.0.apk` from Releases.
 2. Enable **Install unknown apps** for your file manager.
 3. Tap the APK and press **Install**.
 
