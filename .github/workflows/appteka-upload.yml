@@ -1,0 +1,46 @@
+name: Appteka upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Public APK URL
+        required: true
+        default: https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download APK and icon
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 -o Argon.apk "${{ inputs.apk_url }}"
+          curl -L --fail --retry 3 -o icon.png "https://abhinavraj-og.github.io/Argon-Browser/assets/icon_512.png"
+          ls -l Argon.apk icon.png
+          sha256sum Argon.apk
+
+      - name: Upload to Appteka
+        env:
+          APPTEKA_COOKIE: ${{ secrets.APPTEKA_COOKIE }}
+        run: |
+          set -euo pipefail
+          curl --http1.1 --fail-with-body -sS --max-time 1200 \
+            -b "$APPTEKA_COOKIE" \
+            -H 'User-Agent: Appteka/3.0 (Android)' \
+            -H 'Origin: https://appteka.store' \
+            -H 'Referer: https://appteka.store/' \
+            -F 'label=Argon Browser' \
+            -F 'icon_file=@icon.png;type=image/png;filename=argon_icon.png' \
+            -F 'apk_file=@Argon.apk;type=application/vnd.android.package-archive;filename=Argon-v19.3.8.apk' \
+            -D response_headers.txt \
+            -o response.json \
+            'https://appteka.store/api/1/app/upload'
+          echo '--- response headers ---'
+          cat response_headers.txt
+          echo '--- response body ---'
+          cat response.json
