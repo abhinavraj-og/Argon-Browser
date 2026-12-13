@@ -1,4 +1,4 @@
-name: APKPure upload v2
+name: APKPure upload v3
 
 on:
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
           APKPURE_EMAIL: argonapkpure6639@euploading.com
         run: |
           set -euo pipefail
-          pip install curl_cffi requests
+          pip install curl_cffi
           python3 - <<'PY'
           import json, os, sys, time
           from curl_cffi import requests as crequests
@@ -51,7 +51,6 @@ jobs:
 
           print(f"total={total} chunks={chunk_total} logo={chunk_logo}", flush=True)
 
-          # Use browser TLS impersonation to bypass Cloudflare
           session = crequests.Session(impersonate="chrome")
 
           max_retries = 8
@@ -75,7 +74,7 @@ jobs:
                               "whats_new": WHATS_NEW,
                               "name": NAME,
                           },
-                          files={
+                          multipart={
                               "file": (f"Argon-v19.3.8.apk", chunk, "application/vnd.android.package-archive"),
                           },
                           headers={
