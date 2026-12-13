@@ -1,4 +1,4 @@
-name: APKPure upload v4
+name: APKPure upload v5
 
 on:
   workflow_dispatch:
@@ -53,7 +53,10 @@ jobs:
 
           session = curl_cffi.requests.Session(impersonate="chrome")
 
-          max_retries = 8
+          # Use longer delays to avoid Cloudflare rate limiting
+          DELAY = 5.0  # seconds between chunks
+          max_retries = 5
+
           for i in range(chunk_total):
               start = i * CHUNK
               end = min(start + CHUNK, total)
@@ -95,22 +98,22 @@ jobs:
                       if r.status_code == 200:
                           break
                       elif r.status_code == 403:
-                          wait = min(20 * (attempt + 1), 120)
+                          wait = min(30 * (attempt + 1), 180)
                           print(f"Cloudflare 403, waiting {wait}s...", flush=True)
                           time.sleep(wait)
                       elif r.status_code >= 500:
-                          time.sleep(10)
+                          time.sleep(15)
                       else:
                           print(f"fatal {r.status_code}: {r.text[:300]}", flush=True)
                           sys.exit(1)
                   except Exception as e:
                       print(f"error: {e}, retrying...", flush=True)
-                      time.sleep(10)
+                      time.sleep(15)
               else:
                   sys.exit(f"chunk {i+1} failed after {max_retries} retries")
 
               if i < chunk_total - 1:
-                  time.sleep(0.5)
+                  time.sleep(DELAY)
 
               try:
                   j = r.json()
