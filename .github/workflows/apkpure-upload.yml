@@ -1,4 +1,4 @@
-name: APKPure upload v5
+name: APKPure upload v6
 
 on:
   workflow_dispatch:
@@ -41,7 +41,8 @@ jobs:
           WHATS_NEW = "Argon Browser 19.3.8 — private Chromium browser with extensions, dark theme, and no telemetry."
 
           URL = "https://developer.apkpure.com/api/v1/user_upload/apk"
-          CHUNK = 1024 * 1024
+          # Use 10MB chunks to reduce total request count below Cloudflare limit
+          CHUNK = 10 * 1024 * 1024
 
           with open(APK, "rb") as f:
               data = f.read()
@@ -53,8 +54,7 @@ jobs:
 
           session = curl_cffi.requests.Session(impersonate="chrome")
 
-          # Use longer delays to avoid Cloudflare rate limiting
-          DELAY = 5.0  # seconds between chunks
+          DELAY = 3.0
           max_retries = 5
 
           for i in range(chunk_total):
@@ -94,7 +94,7 @@ jobs:
                           timeout=120,
                       )
                       mp.close()
-                      print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code}", flush=True)
+                      print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code} size={len(chunk)}", flush=True)
                       if r.status_code == 200:
                           break
                       elif r.status_code == 403:
