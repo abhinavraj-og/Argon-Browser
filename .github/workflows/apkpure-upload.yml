@@ -1,4 +1,4 @@
-name: APKPure upload v3
+name: APKPure upload v4
 
 on:
   workflow_dispatch:
@@ -32,7 +32,7 @@ jobs:
           pip install curl_cffi
           python3 - <<'PY'
           import json, os, sys, time
-          from curl_cffi import requests as crequests
+          import curl_cffi
 
           APK = "Argon.apk"
           NAME = os.environ["APKPURE_NAME"]
@@ -51,7 +51,7 @@ jobs:
 
           print(f"total={total} chunks={chunk_total} logo={chunk_logo}", flush=True)
 
-          session = crequests.Session(impersonate="chrome")
+          session = curl_cffi.requests.Session(impersonate="chrome")
 
           max_retries = 8
           for i in range(chunk_total):
@@ -66,6 +66,13 @@ jobs:
 
               for attempt in range(max_retries):
                   try:
+                      mp = curl_cffi.CurlMime()
+                      mp.addpart(
+                          name="file",
+                          content_type="application/vnd.android.package-archive",
+                          filename="Argon-v19.3.8.apk",
+                          data=chunk,
+                      )
                       r = session.post(
                           URL,
                           data={
@@ -74,9 +81,7 @@ jobs:
                               "whats_new": WHATS_NEW,
                               "name": NAME,
                           },
-                          multipart={
-                              "file": (f"Argon-v19.3.8.apk", chunk, "application/vnd.android.package-archive"),
-                          },
+                          multipart=mp,
                           headers={
                               "X-File-Identifier": ident,
                               "Content-Range": f"bytes {start}-{end-1}/{total}",
@@ -85,6 +90,7 @@ jobs:
                           },
                           timeout=120,
                       )
+                      mp.close()
                       print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code}", flush=True)
                       if r.status_code == 200:
                           break
