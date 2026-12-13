@@ -1,4 +1,4 @@
-name: APKPure upload
+name: APKPure upload v2
 
 on:
   workflow_dispatch:
@@ -29,10 +29,10 @@ jobs:
           APKPURE_EMAIL: argonapkpure6639@euploading.com
         run: |
           set -euo pipefail
-          pip install requests
+          pip install curl_cffi requests
           python3 - <<'PY'
           import json, os, sys, time
-          import requests
+          from curl_cffi import requests as crequests
 
           APK = "Argon.apk"
           NAME = os.environ["APKPURE_NAME"]
@@ -49,18 +49,12 @@ jobs:
           chunk_total = (total + CHUNK - 1) // CHUNK
           chunk_logo = f"{int(time.time()*1000)}_{PKG}"
 
-          s = requests.Session()
-          s.headers.update({
-              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-              "Origin": "https://apkpure.com",
-              "Referer": "https://apkpure.com/submit-apk",
-              "Accept": "application/json, text/javascript, */*; q=0.01",
-              "X-Requested-With": "XMLHttpRequest",
-          })
-
           print(f"total={total} chunks={chunk_total} logo={chunk_logo}", flush=True)
 
-          max_retries = 10
+          # Use browser TLS impersonation to bypass Cloudflare
+          session = crequests.Session(impersonate="chrome")
+
+          max_retries = 8
           for i in range(chunk_total):
               start = i * CHUNK
               end = min(start + CHUNK, total)
@@ -70,40 +64,48 @@ jobs:
                   "chunk_index": i + 1,
                   "chunk_logo": chunk_logo,
               })
-              files = {
-                  "file": (f"Argon-v19.3.8.apk", chunk, "application/vnd.android.package-archive"),
-              }
-              form = {
-                  "package_name": PKG,
-                  "email": EMAIL,
-                  "whats_new": WHATS_NEW,
-                  "name": NAME,
-              }
-              headers = {
-                  "X-File-Identifier": ident,
-                  "Content-Range": f"bytes {start}-{end-1}/{total}",
-              }
 
               for attempt in range(max_retries):
-                  r = s.post(URL, data=form, files=files, headers=headers, timeout=120)
-                  print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code}", flush=True)
-                  if r.status_code == 200:
-                      break
-                  elif r.status_code == 403:
-                      wait = min(30 * (attempt + 1), 300)
-                      print(f"Cloudflare 403, waiting {wait}s...", flush=True)
-                      time.sleep(wait)
-                  elif r.status_code >= 500:
+                  try:
+                      r = session.post(
+                          URL,
+                          data={
+                              "package_name": PKG,
+                              "email": EMAIL,
+                              "whats_new": WHATS_NEW,
+                              "name": NAME,
+                          },
+                          files={
+                              "file": (f"Argon-v19.3.8.apk", chunk, "application/vnd.android.package-archive"),
+                          },
+                          headers={
+                              "X-File-Identifier": ident,
+                              "Content-Range": f"bytes {start}-{end-1}/{total}",
+                              "Origin": "https://apkpure.com",
+                              "Referer": "https://apkpure.com/submit-apk",
+                          },
+                          timeout=120,
+                      )
+                      print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code}", flush=True)
+                      if r.status_code == 200:
+                          break
+                      elif r.status_code == 403:
+                          wait = min(20 * (attempt + 1), 120)
+                          print(f"Cloudflare 403, waiting {wait}s...", flush=True)
+                          time.sleep(wait)
+                      elif r.status_code >= 500:
+                          time.sleep(10)
+                      else:
+                          print(f"fatal {r.status_code}: {r.text[:300]}", flush=True)
+                          sys.exit(1)
+                  except Exception as e:
+                      print(f"error: {e}, retrying...", flush=True)
                       time.sleep(10)
-                  else:
-                      print(f"fatal {r.status_code}: {r.text[:300]}", flush=True)
-                      sys.exit(1)
               else:
                   sys.exit(f"chunk {i+1} failed after {max_retries} retries")
 
-              # Small delay between chunks to avoid rate limiting
               if i < chunk_total - 1:
-                  time.sleep(0.8)
+                  time.sleep(0.5)
 
               try:
                   j = r.json()
