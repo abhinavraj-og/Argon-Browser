@@ -14,7 +14,7 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Download APK
         run: |
@@ -43,7 +43,6 @@ jobs:
           URL = "https://developer.apkpure.com/api/v1/user_upload/apk"
           CHUNK = 1024 * 1024
 
-          import io
           with open(APK, "rb") as f:
               data = f.read()
           total = len(data)
@@ -52,13 +51,16 @@ jobs:
 
           s = requests.Session()
           s.headers.update({
-              "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/153.0 Mobile Safari/537.36",
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
               "Origin": "https://apkpure.com",
               "Referer": "https://apkpure.com/submit-apk",
               "Accept": "application/json, text/javascript, */*; q=0.01",
               "X-Requested-With": "XMLHttpRequest",
           })
 
+          print(f"total={total} chunks={chunk_total} logo={chunk_logo}", flush=True)
+
+          max_retries = 10
           for i in range(chunk_total):
               start = i * CHUNK
               end = min(start + CHUNK, total)
@@ -81,10 +83,28 @@ jobs:
                   "X-File-Identifier": ident,
                   "Content-Range": f"bytes {start}-{end-1}/{total}",
               }
-              r = s.post(URL, data=form, files=files, headers=headers, timeout=120)
-              print(f"chunk {i+1}/{chunk_total} status={r.status_code} body={r.text[:300]}", flush=True)
-              if r.status_code != 200:
-                  sys.exit(f"chunk {i+1} failed with {r.status_code}")
+
+              for attempt in range(max_retries):
+                  r = s.post(URL, data=form, files=files, headers=headers, timeout=120)
+                  print(f"chunk {i+1}/{chunk_total} attempt={attempt+1} status={r.status_code}", flush=True)
+                  if r.status_code == 200:
+                      break
+                  elif r.status_code == 403:
+                      wait = min(30 * (attempt + 1), 300)
+                      print(f"Cloudflare 403, waiting {wait}s...", flush=True)
+                      time.sleep(wait)
+                  elif r.status_code >= 500:
+                      time.sleep(10)
+                  else:
+                      print(f"fatal {r.status_code}: {r.text[:300]}", flush=True)
+                      sys.exit(1)
+              else:
+                  sys.exit(f"chunk {i+1} failed after {max_retries} retries")
+
+              # Small delay between chunks to avoid rate limiting
+              if i < chunk_total - 1:
+                  time.sleep(0.8)
+
               try:
                   j = r.json()
                   sc = j.get("commands", {}).get("statusCode", "")
@@ -93,5 +113,6 @@ jobs:
                       sys.exit(f"chunk {i+1} server error: {msg or sc}")
               except Exception:
                   pass
+
           print("UPLOAD COMPLETE", flush=True)
           PY
