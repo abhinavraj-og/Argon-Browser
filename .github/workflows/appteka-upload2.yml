@@ -1,0 +1,73 @@
+name: Appteka upload v2
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Public APK URL
+        required: true
+        default: https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Download APK and icon
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 -o Argon.apk "${{ inputs.apk_url }}"
+          curl -L --fail --retry 3 -o icon.png "https://abhinavraj-og.github.io/Argon-Browser/assets/icon_512.png"
+          ls -l Argon.apk icon.png
+          sha256sum Argon.apk
+
+      - name: Upload to Appteka
+        env:
+          APPTEKA_COOKIE: ${{ secrets.APPTEKA_COOKIE }}
+        run: |
+          set -euo pipefail
+          pip install requests
+          python3 - <<'PY'
+          import os, sys, time
+          import requests
+
+          cookie = os.environ["APPTEKA_COOKIE"]
+          apk = open("Argon.apk", "rb").read()
+          icon = open("icon.png", "rb").read()
+          label = "Argon Browser"
+
+          s = requests.Session()
+          s.headers.update({
+              "User-Agent": "Appteka/3.0 (Android)",
+              "Origin": "https://appteka.store",
+              "Referer": "https://appteka.store/",
+              "Accept": "application/json",
+              "Cookie": cookie,
+          })
+
+          # Send with Content-Length instead of chunked encoding
+          boundary = "----ArgonBoundary" + os.urandom(12).hex()
+          parts = []
+          parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"label\"\r\n\r\n{label}\r\n".encode())
+          parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"icon_file\"; filename=\"argon_icon.png\"\r\nContent-Type: image/png\r\n\r\n".encode())
+          parts.append(icon)
+          parts.append(b"\r\n")
+          parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"apk_file\"; filename=\"Argon-v19.3.8.apk\"\r\nContent-Type: application/vnd.android.package-archive\r\n\r\n".encode())
+          parts.append(apk)
+          parts.append(b"\r\n")
+          parts.append(f"--{boundary}--\r\n".encode())
+          body = b"".join(parts)
+
+          headers = {
+              "Content-Type": f"multipart/form-data; boundary={boundary}",
+              "Content-Length": str(len(body)),
+              "X-Device-ID": "device_1797092334_rs9vv",
+          }
+          print(f"uploading {len(body)} bytes", flush=True)
+          r = s.post("https://appteka.store/api/1/app/upload", data=body, headers=headers, timeout=600)
+          print(f"status={r.status_code}", flush=True)
+          print(r.text[:2000], flush=True)
+          PY

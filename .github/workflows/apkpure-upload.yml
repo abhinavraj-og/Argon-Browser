@@ -1,0 +1,97 @@
+name: APKPure upload
+
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: Public APK URL
+        required: true
+        default: https://github.com/abhinavraj-og/Argon-Browser/releases/download/v19.3.8/Argon-v19.3.8.apk
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Download APK
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 --retry-delay 2 -o Argon.apk "${{ inputs.apk_url }}"
+          ls -l Argon.apk
+          sha256sum Argon.apk
+
+      - name: Upload to APKPure
+        env:
+          APKPURE_NAME: Abhinav Raj Singh
+          APKPURE_EMAIL: argonapkpure6639@euploading.com
+        run: |
+          set -euo pipefail
+          pip install requests
+          python3 - <<'PY'
+          import json, os, sys, time
+          import requests
+
+          APK = "Argon.apk"
+          NAME = os.environ["APKPURE_NAME"]
+          EMAIL = os.environ["APKPURE_EMAIL"]
+          PKG = "com.argon.browser"
+          WHATS_NEW = "Argon Browser 19.3.8 — private Chromium browser with extensions, dark theme, and no telemetry."
+
+          URL = "https://developer.apkpure.com/api/v1/user_upload/apk"
+          CHUNK = 1024 * 1024
+
+          import io
+          with open(APK, "rb") as f:
+              data = f.read()
+          total = len(data)
+          chunk_total = (total + CHUNK - 1) // CHUNK
+          chunk_logo = f"{int(time.time()*1000)}_{PKG}"
+
+          s = requests.Session()
+          s.headers.update({
+              "User-Agent": "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/153.0 Mobile Safari/537.36",
+              "Origin": "https://apkpure.com",
+              "Referer": "https://apkpure.com/submit-apk",
+              "Accept": "application/json, text/javascript, */*; q=0.01",
+              "X-Requested-With": "XMLHttpRequest",
+          })
+
+          for i in range(chunk_total):
+              start = i * CHUNK
+              end = min(start + CHUNK, total)
+              chunk = data[start:end]
+              ident = json.dumps({
+                  "chunk_total": chunk_total,
+                  "chunk_index": i + 1,
+                  "chunk_logo": chunk_logo,
+              })
+              files = {
+                  "file": (f"Argon-v19.3.8.apk", chunk, "application/vnd.android.package-archive"),
+              }
+              form = {
+                  "package_name": PKG,
+                  "email": EMAIL,
+                  "whats_new": WHATS_NEW,
+                  "name": NAME,
+              }
+              headers = {
+                  "X-File-Identifier": ident,
+                  "Content-Range": f"bytes {start}-{end-1}/{total}",
+              }
+              r = s.post(URL, data=form, files=files, headers=headers, timeout=120)
+              print(f"chunk {i+1}/{chunk_total} status={r.status_code} body={r.text[:300]}", flush=True)
+              if r.status_code != 200:
+                  sys.exit(f"chunk {i+1} failed with {r.status_code}")
+              try:
+                  j = r.json()
+                  sc = j.get("commands", {}).get("statusCode", "")
+                  if sc and sc != "SUCCESS":
+                      msg = j.get("commands", {}).get("displayMessage", "")
+                      sys.exit(f"chunk {i+1} server error: {msg or sc}")
+              except Exception:
+                  pass
+          print("UPLOAD COMPLETE", flush=True)
+          PY
